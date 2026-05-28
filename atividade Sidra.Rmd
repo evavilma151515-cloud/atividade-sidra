@@ -1,0 +1,67 @@
+---
+title: "Atividade SIDRA"
+output: html_document
+---
+
+# Dados do SIDRA
+
+```{r}
+library(sidrar)
+
+dados <- get_sidra(api="/t/6579/n1/all/v/9324/p/2022")
+
+head(dados)
+```
+
+# Tabela
+
+```{r}
+grafico <- data.frame(
+  estado = c(
+    "PI", "MA", "CE", "BA", "SP",
+    "RJ", "MG", "RS", "PR", "PE"
+  ),
+  populacao = c(
+    3300000,
+    6800000,
+    9200000,
+    14900000,
+    44400000,
+    16000000,
+    20500000,
+    10800000,
+    11400000,
+    9000000
+  )
+)
+
+# Gráfico
+
+```{r}
+library(ggplot2)
+
+ggplot(
+  grafico,
+  aes(
+    x = estado,
+    y = populacao
+  )
+) +
+  geom_col(fill = "steelblue") +
+  theme_light() +
+  labs(
+    title = "População dos Estados",
+    x = "Estados",
+    y = "População"
+  )
+```
+# Mapa
+
+```{r}
+library(maps)
+
+map("world", "Brazil",
+    col = "lightblue",
+    fill = TRUE,
+    bg = "white")
+```
